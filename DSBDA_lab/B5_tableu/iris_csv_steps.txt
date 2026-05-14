@@ -1,0 +1,167 @@
+Practical: Data Visualization Using Tableau on Iris Dataset
+
+------------------------------------------------------------
+STEP 1: Import Dataset
+------------------------------------------------------------
+
+1. Open Tableau
+2. Click Connect → Text File
+3. Select Iris.csv
+4. Click Open
+5. Click Sheet 1
+
+Dataset Columns:
+- Sepal Length Cm
+- Sepal Width Cm
+- Petal Length Cm
+- Petal Width Cm
+- Species
+
+------------------------------------------------------------
+a) 1D (Linear) Data Visualization
+------------------------------------------------------------
+
+Histogram
+
+Steps:
+
+1. Open new sheet
+2. Drag Sepal Length Cm → Columns
+3. Click Show Me → Histogram
+
+Output:
+Histogram showing distribution of Sepal Length.
+
+------------------------------------------------------------
+b) 2D (Planar) Data Visualization
+------------------------------------------------------------
+
+Scatter Plot
+
+Steps:
+
+1. Open new sheet
+2. Drag Sepal Length Cm → Columns
+3. Drag Petal Length Cm → Rows
+4. Drag Species → Color
+
+Output:
+Scatter plot comparing Sepal Length and Petal Length.
+
+------------------------------------------------------------
+c) 3D (Volumetric) Data Visualization
+------------------------------------------------------------
+
+Bubble Chart
+
+Steps:
+
+1. Open new sheet
+2. Drag Sepal Length Cm → Columns
+3. Drag Petal Length Cm → Rows
+4. Drag Sepal Width Cm → Size
+5. Drag Species → Color
+6. Select Marks → Circle
+
+Output:
+Bubble chart representing 3 variables.
+
+------------------------------------------------------------
+d) Temporal Data Visualization
+------------------------------------------------------------
+
+Create Calculated Field
+
+Steps:
+
+1. Click Analysis → Create Calculated Field
+2. Name the field:
+   SampleDate
+
+3. Paste formula:
+
+   DATEADD('day', INDEX(), #2024-01-01#)
+
+4. Click OK
+
+Create Line Chart
+
+1. Open new sheet
+2. Drag SampleDate → Columns
+3. Drag Sepal Length Cm → Rows
+4. Click Show Me → Line Chart
+
+Output:
+Temporal line chart.
+
+------------------------------------------------------------
+e) Multidimensional Data Visualization
+------------------------------------------------------------
+
+Multivariable Scatter Plot
+
+Steps:
+
+1. Open new sheet
+2. Drag Sepal Length Cm → Columns
+3. Drag Petal Length Cm → Rows
+4. Drag Species → Color
+5. Drag Petal Width Cm → Size
+6. Drag Sepal Width Cm → Label
+
+Output:
+Visualization showing multiple dimensions together.
+
+------------------------------------------------------------
+f) Tree / Hierarchical Data Visualization
+------------------------------------------------------------
+
+Treemap
+
+Steps:
+
+1. Open new sheet
+2. Drag Species → Label
+3. Drag Petal Length Cm → Size
+4. Drag Sepal Length Cm → Color
+5. Click Show Me → Treemap
+
+Output:
+Treemap showing hierarchical grouping.
+
+------------------------------------------------------------
+g) Network Data Visualization
+------------------------------------------------------------
+
+Line Relationship Graph
+
+Steps:
+
+1. Open new sheet
+2. Drag Species → Columns
+3. Drag Sepal Length Cm → Rows
+4. Drag Petal Length Cm → Detail
+5. Select Marks → Line
+
+Output:
+Network-style relationship visualization.
+
+------------------------------------------------------------
+Dashboard Creation
+------------------------------------------------------------
+
+1. Click Dashboard → New Dashboard
+2. Drag all sheets into dashboard
+3. Arrange properly
+4. Add title:
+   Data Visualization on Iris Dataset using Tableau
+
+------------------------------------------------------------
+Conclusion
+------------------------------------------------------------
+
+In this practical, different types of visualizations such as
+1D, 2D, 3D, temporal, multidimensional, hierarchical, and
+network visualizations were performed on the Iris dataset
+using Tableau. These visualizations help in understanding
+relationships, patterns, and distributions in data.

@@ -1,0 +1,30 @@
+1D :-
+------ text file -> choose csv file -> sheet 1 (left bottom) -> drag drop age in rows -> drag drop race in colours
+
+2D :-
+------ select new sheet -> drag drop (age in rows, occupation in coloum, race in label, income in colour)
+
+3D :-
+------ select new sheet -> drag drop (age in rows, occupation in coloum, marital status in coloum, race in colour,)
+
+Multidimensional :-
+------ Steps
+1) Drag Occupation → Rows
+2) Drag Education → Columns
+3) Drag Hours.Per.Week → Color
+4) Drag Age → Size
+5) From Show Me → Select Heat Map
+
+Network :-
+------ Steps
+Drag Occupation → Label
+Drag Age → Size
+Drag Income → Color
+From Show Me → Select Packed Bubbles
+
+Treemap :-
+------ select new sheet -> drag drop (age in rows, occupation in coloum, income in label) -> choose TreeMap [RHS(show me)]
+
+piechart :- 
+------ drag drop {capital gain in coloum, capital loss in rows, relationship in box below detail -> click on pie chart -> capital loss[which is below detail box][ select quick table calculation -> select rank] } labels (show mark label)
+

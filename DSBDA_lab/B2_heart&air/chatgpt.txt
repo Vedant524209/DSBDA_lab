@@ -1,0 +1,127 @@
+# DSBDA Practical
+# Air Quality and Heart Disease Dataset
+
+# =====================================================
+# Step 1: Import Libraries
+# =====================================================
+
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder
+from sklearn.linear_model import LinearRegression
+
+# =====================================================
+# Step 2: Load Datasets
+# =====================================================
+
+air = pd.read_csv('air_quality.csv')
+heart = pd.read_csv('heart.csv')
+
+print("Air Quality Dataset")
+print(air.head())
+
+print("\nHeart Disease Dataset")
+print(heart.head())
+
+# =====================================================
+# (a) Data Cleaning
+# =====================================================
+
+print("\n========== DATA CLEANING ==========")
+
+# Check missing values
+print("\nMissing Values in Air Dataset")
+print(air.isnull().sum())
+
+print("\nMissing Values in Heart Dataset")
+print(heart.isnull().sum())
+
+# Fill missing numeric values with mean
+air = air.fillna(air.mean(numeric_only=True))
+heart = heart.fillna(heart.mean(numeric_only=True))
+
+print("\nMissing values removed")
+
+# Remove duplicate rows
+air = air.drop_duplicates()
+heart = heart.drop_duplicates()
+
+print("Duplicates removed")
+
+# =====================================================
+# (b) Data Integration
+# =====================================================
+
+print("\n========== DATA INTEGRATION ==========")
+
+# Add common column for merging
+air['ID'] = range(1, len(air)+1)
+heart['ID'] = range(1, len(heart)+1)
+
+# Merge datasets
+merged_data = pd.merge(air, heart, on='ID')
+
+print("\nMerged Dataset")
+print(merged_data.head())
+
+# =====================================================
+# (c) Data Transformation
+# =====================================================
+
+print("\n========== DATA TRANSFORMATION ==========")
+
+# Convert categorical data into numeric
+le = LabelEncoder()
+
+for col in merged_data.select_dtypes(include='object').columns:
+    merged_data[col] = le.fit_transform(merged_data[col].astype(str))
+
+print("\nTransformed Dataset")
+print(merged_data.head())
+
+# =====================================================
+# (d) Error Correcting
+# =====================================================
+
+print("\n========== ERROR CORRECTING ==========")
+
+# Replace negative values with 0
+numeric_cols = merged_data.select_dtypes(include=np.number).columns
+
+for col in numeric_cols:
+    merged_data[col] = merged_data[col].apply(lambda x: 0 if x < 0 else x)
+
+print("\nNegative values corrected")
+
+# =====================================================
+# (e) Data Model Building
+# =====================================================
+
+print("\n========== DATA MODEL BUILDING ==========")
+
+# Select numeric columns
+numeric_data = merged_data.select_dtypes(include=np.number)
+
+# Input and Output
+X = numeric_data.iloc[:, :-1]
+y = numeric_data.iloc[:, -1]
+
+# Build model
+model = LinearRegression()
+
+# Train model
+model.fit(X, y)
+
+print("\nModel Built Successfully")
+
+# Prediction
+prediction = model.predict(X)
+
+print("\nSample Predictions")
+print(prediction[:5])
+
+# =====================================================
+# End of Practical
+# =====================================================
+
+print("\nPractical Completed Successfully")

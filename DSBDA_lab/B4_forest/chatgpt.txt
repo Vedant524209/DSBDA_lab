@@ -1,0 +1,85 @@
+# DSBDA Practical
+# Data Visualization using Matplotlib and Seaborn
+# Datasets:
+# 1. Air Quality Dataset
+# 2. Heart Disease Dataset
+# 3. Forest Fire Dataset
+
+# =====================================================
+# Step 1: Import Libraries
+# =====================================================
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# =====================================================
+# Step 2: Load Datasets
+# =====================================================
+
+air = pd.read_csv('air_quality(1).csv')
+heart = pd.read_csv('heart(1).csv')
+forest = pd.read_csv('forestfires.csv')
+
+# =====================================================
+# Visualization on Air Quality Dataset
+# =====================================================
+
+print("Air Quality Dataset")
+print(air.head())
+
+# Histogram
+plt.figure(figsize=(6,4))
+air.hist(figsize=(10,8))
+plt.suptitle("Air Quality Dataset Histogram")
+plt.show()
+
+# Heatmap
+plt.figure(figsize=(8,6))
+sns.heatmap(air.corr(numeric_only=True), annot=True)
+plt.title("Air Quality Correlation Heatmap")
+plt.show()
+
+# =====================================================
+# Visualization on Heart Disease Dataset
+# =====================================================
+
+print("Heart Disease Dataset")
+print(heart.head())
+
+# Count Plot
+plt.figure(figsize=(6,4))
+sns.countplot(x='target', data=heart)
+plt.title("Heart Disease Count")
+plt.show()
+
+# Scatter Plot
+plt.figure(figsize=(6,4))
+sns.scatterplot(x='age', y='chol', data=heart)
+plt.title("Age vs Cholesterol")
+plt.show()
+
+# =====================================================
+# Visualization on Forest Fire Dataset
+# =====================================================
+
+print("Forest Fire Dataset")
+print(forest.head())
+
+# Bar Plot
+plt.figure(figsize=(8,4))
+sns.countplot(x='month', data=forest)
+plt.title("Forest Fires by Month")
+plt.show()
+
+# Box Plot
+plt.figure(figsize=(6,4))
+sns.boxplot(x='area', data=forest)
+plt.title("Forest Fire Area Boxplot")
+plt.show()
+
+# =====================================================
+# End of Practical
+# =====================================================
+
+print("Practical Completed Successfully")

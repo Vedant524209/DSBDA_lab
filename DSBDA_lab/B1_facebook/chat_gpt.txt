@@ -1,0 +1,113 @@
+# DSBDA Practical
+# Facebook Metrics Dataset Operations
+
+# Step 1: Import Libraries
+import pandas as pd
+import numpy as np
+
+# Step 2: Load Dataset
+df = pd.read_csv('dataset_Facebook(1).csv')
+
+# Display first 5 rows
+print("First 5 Rows of Dataset")
+print(df.head())
+
+# Display dataset information
+print("\nDataset Information")
+print(df.info())
+
+# Display shape
+print("\nShape of Dataset")
+print(df.shape)
+
+# =====================================================
+# (a) Create Data Subsets
+# =====================================================
+
+print("\n----- Data Subsets -----")
+
+# Select specific columns
+subset1 = df[['Type', 'Category', 'Paid']]
+print("\nSubset with Selected Columns")
+print(subset1.head())
+
+# Select first 10 rows
+subset2 = df[0:10]
+print("\nFirst 10 Rows")
+print(subset2)
+
+# Filter rows where Paid = 1
+subset3 = df[df['Paid'] == 1]
+print("\nRows where Paid = 1")
+print(subset3.head())
+
+# =====================================================
+# (b) Merge Data
+# =====================================================
+
+print("\n----- Merge Data -----")
+
+# Create first dataframe
+data1 = pd.DataFrame({
+    'ID': [1, 2, 3],
+    'Name': ['A', 'B', 'C']
+})
+
+# Create second dataframe
+data2 = pd.DataFrame({
+    'ID': [1, 2, 3],
+    'Marks': [85, 90, 95]
+})
+
+# Merge both dataframes
+merged_data = pd.merge(data1, data2, on='ID')
+
+print("\nMerged Data")
+print(merged_data)
+
+# =====================================================
+# (c) Sort Data
+# =====================================================
+
+print("\n----- Sort Data -----")
+
+# Sort by Total Interactions
+sorted_data = df.sort_values(by='Total Interactions', ascending=False)
+
+print("\nSorted Data by Total Interactions")
+print(sorted_data.head())
+
+# =====================================================
+# (d) Transpose Data
+# =====================================================
+
+print("\n----- Transpose Data -----")
+
+transpose_data = df.head().T
+
+print("\nTransposed Data")
+print(transpose_data)
+
+# =====================================================
+# (e) Shape and Reshape Data
+# =====================================================
+
+print("\n----- Shape and Reshape -----")
+
+# Shape of dataset
+print("\nShape of Dataset")
+print(df.shape)
+
+# Reshape array
+arr = np.array([1, 2, 3, 4, 5, 6])
+
+reshape_arr = arr.reshape(2, 3)
+
+print("\nReshaped Array")
+print(reshape_arr)
+
+# =====================================================
+# End of Practical
+# =====================================================
+
+print("\nPractical Completed Successfully")

@@ -1,0 +1,172 @@
+Practical: Data Visualization Using Tableau on Adult Dataset
+
+------------------------------------------------------------
+STEP 1: Import Dataset
+------------------------------------------------------------
+
+1. Open Tableau
+2. Click Connect → Text File
+3. Select adult.csv
+4. Click Open
+5. Click Sheet 1
+
+Common Dataset Columns:
+- age
+- workclass
+- education
+- occupation
+- relationship
+- race
+- sex
+- hours-per-week
+- native-country
+- income
+
+------------------------------------------------------------
+a) 1D (Linear) Data Visualization
+------------------------------------------------------------
+
+Histogram
+
+Steps:
+
+1. Open new sheet
+2. Drag age → Columns
+3. Click Show Me → Histogram
+
+Output:
+Histogram showing distribution of age.
+
+------------------------------------------------------------
+b) 2D (Planar) Data Visualization
+------------------------------------------------------------
+
+Scatter Plot
+
+Steps:
+
+1. Open new sheet
+2. Drag age → Columns
+3. Drag hours-per-week → Rows
+4. Drag income → Color
+
+Output:
+Scatter plot comparing age and working hours.
+
+------------------------------------------------------------
+c) 3D (Volumetric) Data Visualization
+------------------------------------------------------------
+
+Bubble Chart
+
+Steps:
+
+1. Open new sheet
+2. Drag age → Columns
+3. Drag hours-per-week → Rows
+4. Drag education-num → Size
+5. Drag income → Color
+6. Select Marks → Circle
+
+Output:
+Bubble chart representing multiple variables.
+
+------------------------------------------------------------
+d) Temporal Data Visualization
+------------------------------------------------------------
+
+Create Calculated Field
+
+Steps:
+
+1. Click Analysis → Create Calculated Field
+2. Name the field:
+   SampleDate
+
+3. Paste formula:
+
+   DATEADD('day', INDEX(), #2024-01-01#)
+
+4. Click OK
+
+Create Line Chart
+
+1. Open new sheet
+2. Drag SampleDate → Columns
+3. Drag age → Rows
+4. Click Show Me → Line Chart
+
+Output:
+Temporal line chart.
+
+------------------------------------------------------------
+e) Multidimensional Data Visualization
+------------------------------------------------------------
+
+Multivariable Scatter Plot
+
+Steps:
+
+1. Open new sheet
+2. Drag age → Columns
+3. Drag hours-per-week → Rows
+4. Drag income → Color
+5. Drag education-num → Size
+6. Drag occupation → Label
+
+Output:
+Visualization showing multiple dimensions together.
+
+------------------------------------------------------------
+f) Tree / Hierarchical Data Visualization
+------------------------------------------------------------
+
+Treemap
+
+Steps:
+
+1. Open new sheet
+2. Drag occupation → Label
+3. Drag hours-per-week → Size
+4. Drag income → Color
+5. Click Show Me → Treemap
+
+Output:
+Treemap showing hierarchical grouping.
+
+------------------------------------------------------------
+g) Network Data Visualization
+------------------------------------------------------------
+
+Line Relationship Graph
+
+Steps:
+
+1. Open new sheet
+2. Drag occupation → Columns
+3. Drag hours-per-week → Rows
+4. Drag age → Detail
+5. Select Marks → Line
+
+Output:
+Network-style relationship visualization.
+
+------------------------------------------------------------
+Dashboard Creation
+------------------------------------------------------------
+
+1. Click Dashboard → New Dashboard
+2. Drag all sheets into dashboard
+3. Arrange properly
+4. Add title:
+   Data Visualization on Adult Dataset using Tableau
+
+------------------------------------------------------------
+Conclusion
+------------------------------------------------------------
+
+In this practical, different types of visualizations such as
+1D, 2D, 3D, temporal, multidimensional, hierarchical, and
+network visualizations were performed on the Adult dataset
+using Tableau. These visualizations help in understanding
+relationships, patterns, and distributions in data.
